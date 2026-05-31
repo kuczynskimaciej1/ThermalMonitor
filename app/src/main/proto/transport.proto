@@ -1,0 +1,86 @@
+syntax = "proto3";
+package flwr.proto;
+option java_package = "dev.flwr.android.grpc";
+option java_multiple_files = true;
+
+service FlowerService {
+    rpc Join(stream ClientMessage) returns (stream ServerMessage) {}
+}
+
+message ServerMessage {
+    oneof msg {
+        ReconnectIns reconnect_ins = 1;
+        GetPropertiesIns get_properties_ins = 2;
+        GetParametersIns get_parameters_ins = 3;
+        FitIns fit_ins = 4;
+        EvaluateIns evaluate_ins = 5;
+    }
+}
+
+message ClientMessage {
+    oneof msg {
+        DisconnectRes disconnect_res = 1;
+        GetPropertiesRes get_properties_res = 2;
+        GetParametersRes get_parameters_res = 3;
+        FitRes fit_res = 4;
+        EvaluateRes evaluate_res = 5;
+    }
+}
+
+message Parameters {
+    repeated bytes tensors = 1;
+    string tensor_type = 2;
+}
+
+message Scalar {
+    oneof scalar {
+        double double = 1;
+        sint64 sint64 = 2;
+        bool bool = 3;
+        string string = 4;
+        bytes bytes = 5;
+    }
+}
+
+message ClientStatus {
+    int32 code = 1;
+    string message = 2;
+}
+
+// "Wypełniacze", których nam brakowało
+message ReconnectIns { int64 seconds = 1; }
+message DisconnectRes { string reason = 1; }
+
+message GetPropertiesIns { map<string, Scalar> config = 1; }
+message GetPropertiesRes {
+    ClientStatus status = 1;
+    map<string, Scalar> properties = 2;
+}
+
+message GetParametersIns { map<string, Scalar> config = 1; }
+message GetParametersRes {
+    ClientStatus status = 1;
+    Parameters parameters = 2;
+}
+
+message FitIns {
+    Parameters parameters = 1;
+    map<string, Scalar> config = 2;
+}
+message FitRes {
+    ClientStatus status = 1;
+    Parameters parameters = 2;
+    int64 num_examples = 3;
+    map<string, Scalar> metrics = 4;
+}
+
+message EvaluateIns {
+    Parameters parameters = 1;
+    map<string, Scalar> config = 2;
+}
+message EvaluateRes {
+    ClientStatus status = 1;
+    float loss = 2;
+    int64 num_examples = 3;
+    map<string, Scalar> metrics = 4;
+}

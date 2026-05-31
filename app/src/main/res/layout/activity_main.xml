@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#121212"> <TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Eksperyment FML: Thermal Guard"
+    android:textSize="22sp"
+    android:textStyle="bold"
+    android:textColor="#11caa0"
+    android:gravity="center"
+    android:layout_marginBottom="20dp"
+    android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="ROZPOCZNIJ TRENING (CIFAR-10)"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:backgroundTint="#005088"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="TELEMETRIA I LOGI (LIVE):"
+        android:textColor="#cbd5e1"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/txtLogs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#00FF00"
+            android:textSize="13sp"
+            android:typeface="monospace"
+            android:text="> Moduł Thermal Guard załadowany.\n> Oczekiwanie na start...\n"/>
+    </ScrollView>
+
+</LinearLayout>
